@@ -41,6 +41,11 @@ def proceseaza_comanda(items, discount_code, payment_method, client=None, salvea
             reducere = subtotal * 0.10
         else:
             reducere = 0.0
+    elif discount_code == "blackfriday":
+        # 20%, cel mult 300 lei
+        reducere = subtotal * 0.20
+        if reducere > 300.0:
+            reducere = 300.0
     else:
         reducere = 0.0
 
