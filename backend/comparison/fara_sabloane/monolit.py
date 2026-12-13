@@ -60,6 +60,12 @@ def proceseaza_comanda(items, discount_code, payment_method, client=None, salvea
     elif payment_method == "kerven_card":
         # 2% bonus de loialitate
         taxa_plata = -dupa_reducere * 0.02
+    elif payment_method == "rate:3":
+        taxa_plata = 0.0
+    elif payment_method == "rate:6":
+        taxa_plata = dupa_reducere * 0.03
+    elif payment_method == "rate:12":
+        taxa_plata = dupa_reducere * 0.06
     else:
         taxa_plata = 5.0
 
