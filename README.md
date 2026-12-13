@@ -1,4 +1,4 @@
-# SASPS – Milestone 1 (Week 8)
+# SASPS – Milestone 2 (Week 12)
 
 **Team Members:**
 - Choganov Gurban 	MTI2	gurban.choganov@stud.fils.upb.ro	   159057
@@ -31,7 +31,7 @@ We also want to be honest about the downside: organised code usually means **mor
 - Build the order part in two versions that do exactly the same thing.
 - Measure both versions with tools, not with opinions.
 - Check how much work it takes to add something new (a new discount, a new payment method, a new type of notification).
-- Later (Milestone 2): compare speed.
+- Compare speed, alone and with the database, and under load.
 
 ## What happens when an order is placed
 
@@ -73,7 +73,7 @@ One class (`OrderService`) runs the 5 steps in order and calls the right pieces.
 - Home page, categories, product page, search, favourites, cart and checkout.
 - Admin page for products, categories, orders and banners (in Romanian, English and Turkmen).
 - An API that gives the shop its data: `/api/products/`, `/api/categories/`, `/api/banners/`.
-- Placing an order with Version A or Version B.
+- Placing an order on the checkout page: it is saved in the database through Version A or Version B.
 - One command that checks both versions and prints the measurements.
 
 > Payments and notifications are **simulated**. No real money is charged and no real messages are sent.
@@ -90,8 +90,8 @@ One class (`OrderService`) runs the 5 steps in order and calls the right pieces.
 
 1. **Same result?** We send 4 test orders through both versions. The final totals must be identical.
 2. **How complicated is the code?** The `radon` tool counts files, lines, functions, *complexity* and a *maintainability score*.
-3. **How hard is it to add something new?** We count how many **already existing** lines must be changed. Fewer changed lines means less chance of breaking something that already works.
-4. **How fast is it?** (Milestone 2) We will time both versions under many orders.
+3. **How hard is it to add something new?** We really made 5 changes in both versions and measured each one with `git diff`: lines edited, lines added, files touched, and how complex the existing code we had to open was.
+4. **How fast is it?** We time both versions 30 times (alone and with the database) and send hundreds of orders at the same time to the server.
 
 **What we expect:** Version B will be simpler per function and easier to change, but it will have more files and more code.
 
@@ -101,12 +101,18 @@ One class (`OrderService`) runs the 5 steps in order and calls the right pieces.
 
 ---
 
-## What we did in Milestone 1
+## What we did
 
-- Built the shop: frontend, backend, admin page, database, API and product photos.
-- Wrote Version A (messy) and Version B (with patterns).
-- Proved they give the same results.
-- Took the first measurements.
+**Milestone 1:** built the shop (frontend, backend, admin page, database, API, product photos), wrote Version A and Version B, proved they give the same results, and took the first measurements.
+
+**Milestone 2:**
+- The checkout page now **saves the order in the database**, through Version A or Version B (`checkout.html?variant=A`).
+- A much stronger same-result check: **200 000 random orders**. It found 2 real bugs in Version B, now fixed.
+- **5 real changes** made in both versions (new discount, new payment, new notification, new shipping limits, free shipping for the KERVEN card), each in its own commit, measured with `git diff`.
+- **Speed tests**: 30 repeated runs, with and without the database, and a load test with up to 32 clients at the same time.
+- Charts and tables of the results.
+
+Full method: [docs/METHODOLOGY.md](docs/METHODOLOGY.md) · Full results: [docs/RESULTS_M2.md](docs/RESULTS_M2.md)
 
 ---
 
@@ -121,13 +127,20 @@ One class (`OrderService`) runs the 5 steps in order and calls the right pieces.
 | `backend/comparison/cu_sabloane/` | **Version B** – the version with patterns |
 | `backend/comparison/scenarios.py` | The 4 test orders that check both versions give the same result |
 | `backend/comparison/metrics/run_metrics.py` | Takes the measurements |
+| `backend/comparison/random_orders.py` | 200 000 random orders through both versions |
+| `backend/comparison/experiments/` | The 5 changes: plan (`CHANGES.md`) and measuring script |
+| `backend/comparison/benchmark.py` | Speed test (alone and with the database) |
+| `backend/comparison/load_test.py` | Many orders at the same time through the API |
+| `backend/comparison/results/` | All results (JSON) and charts |
+| `backend/orders/api.py` | `POST /api/orders/` – the checkout sends orders here |
+| `docs/` | Method and results of Milestone 2 |
 
 ---
 
 ## Problems we found in Version A (anti-patterns)
 
 1. **One function does everything ("God function")**
-   Prices, discount, payment, shipping, status and notifications are all in one function. It is long and hard to read, with a complexity of **22**.
+   Prices, discount, payment, shipping, status and notifications are all in one function. It is long and hard to read, with a complexity of **22** in M1, and **33** after the 5 changes of M2.
 
 2. **Long `if / elif` lists**
    To add a new discount (for example, Black Friday) or a new payment method, you have to open the big function and edit it. It's easy to break something that worked before.
@@ -140,24 +153,31 @@ One class (`OrderService`) runs the 5 steps in order and calls the right pieces.
 
 ---
 
-## First results
+## Results (Milestone 2)
 
-All **4 out of 4** test orders give the same total in both versions.
+All **200 000 of 200 000** random orders give the same result in both versions.
 
-| What we measured | Version A (messy) | Version B (patterns) | Which is better |
-| :--- | ---: | ---: | :--- |
-| Files | 1 | 6 | fewer |
-| Lines of code | 63 | 167 | fewer |
-| Functions | 1 | 55 | – |
-| Complexity per function | 22.0 | 1.71 | lower |
-| Maintainability score | 59.1 | 60.7 | higher |
-| Existing lines to change for a new feature (estimate) | 12 | 1 | fewer |
+**The 5 changes:**
 
-**In short:** each piece of Version B is much simpler (1.7 instead of 22), and adding something new touches far less old code (1 line instead of 12). The price is more than **2.5 times more code** and **6 files instead of 1**.
+| | Version A (messy) | Version B (patterns) |
+| :--- | ---: | ---: |
+| Existing lines edited (all 5 changes) | 3 | 4 |
+| Lines added | 18 | 48 |
+| Files touched | 5 | 9 |
+| Complexity of the existing code we had to open | **120** | **10** |
+| Bugs caused by a change | 0 | 1 |
 
-**Something we noticed:** the maintainability score is almost the same for both versions (59.1 vs 60.7). The tool gives extra points for comments, and an earlier version of our code with longer comments scored 66.7 vs 80.4. So this score is easy to influence, and we will not rely on it alone.
+**The code after the changes:**
 
-The "lines to change" number is an estimate for now. In Milestone 2 we will make real changes and count them.
+| | Version A | Version B |
+| :--- | ---: | ---: |
+| Complexity of the biggest function | 33 (was 22 in M1) | 7 |
+| Lines of code | 82 | 200 |
+| Files | 1 | 6 |
+
+**Speed:** Version B is 1.3 to 2 times slower when only the calculation is timed (about 4 microseconds more per order). When the order is also saved in the database, both take about 2.9 ms and the difference is too small to measure. Under load both handle the same number of orders per second.
+
+**In short:** the patterns did **not** reduce the number of edited lines; our Milestone 1 estimate (12 vs 1) was wrong. What they changed is *where* the new code goes. In Version A every new rule goes inside one big function that keeps growing (complexity 22 → 33). In Version B it goes into new small classes, and the old code we touch is simple. The price: 2.5 times more code, and a little more work for a rule that crosses two parts (free shipping for the KERVEN card).
 
 ---
 
@@ -192,14 +212,19 @@ python3 -m http.server 5500
 ```bash
 cd backend
 source venv/bin/activate
-python manage.py compare
+python manage.py migrate                  # once, after updating the code
+python manage.py compare                  # same results + metrics + the 5 changes (~10 s)
+python manage.py benchmark                # speed (~15 s)
+python -m comparison.load_test            # load test, with the server running (~1 min)
+python -m comparison.results.make_charts  # charts in comparison/results/charts/
 ```
-This checks that both versions give the same results and prints the table above.
+Results are saved in `backend/comparison/results/`.
 
 ---
 
-## Next steps (until Milestone 2)
+## Next steps (until Milestone 3)
 
-- Really add a new payment method, a new discount and a new notification to **both** versions, and count the changed lines with `git diff`.
-- Measure the speed of both versions.
-- Make charts and write the first conclusions.
+- Store money as exact decimals instead of floating-point numbers in both versions (and measure that change too).
+- A second person makes 2 new changes in both versions without seeing the first person's work, to reduce our own bias.
+- Repeat the speed tests on another computer, with the load-test client on a separate machine.
+- Final paper (PDF) structured as a scientific article, and tag `M3`.

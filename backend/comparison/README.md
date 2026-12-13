@@ -11,12 +11,18 @@ variante, pe măsurători obiective.
   - `observers.py` — **Observer** (email/SMS/stoc)
   - `repositories.py` — **Repository** (acces la date izolat)
   - `services.py` — **Service layer** (orchestrare)
-- `scenarios.py` — dovada că ambele variante dau exact același rezultat.
-- `metrics/run_metrics.py` — CC, MI, LOC (radon) + efort de schimbare.
+- `scenarios.py` — 4 comenzi fixe: ambele variante dau exact același rezultat.
+- `random_orders.py` — 200 000 de comenzi aleatoare prin ambele variante.
+- `metrics/run_metrics.py` — CC, MI, LOC (radon).
+- `experiments/` — cele 5 schimbări (CR1–CR5): protocolul și măsurarea cu git diff.
+- `benchmark.py`, `load_test.py` — viteza (median, p95, 30 de rulări) și testul de încărcare.
+- `results/` — rezultatele (JSON) și graficele.
 
 ## Rulare
 ```
-python manage.py compare          # echivalență + metrici
+python manage.py compare          # echivalență + metrici + experimentul cu schimbări
+python manage.py benchmark        # viteză
+python -m comparison.load_test    # test de încărcare (serverul pornit)
 python -m comparison.scenarios    # doar echivalența
 python -m comparison.metrics.run_metrics
 ```

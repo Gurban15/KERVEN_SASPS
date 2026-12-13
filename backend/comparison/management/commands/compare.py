@@ -24,7 +24,7 @@ class Command(BaseCommand):
         self.stdout.write(self.style.MIGRATE_HEADING("4) Change experiment (git diff)"))
         measure_changes.run()
         self.stdout.write("")
-        self.stdout.write("Speed: python manage.py benchmark (takes a few minutes)")
+        self.stdout.write("Speed: python manage.py benchmark (about 15 s)")
         if ok:
             self.stdout.write(self.style.SUCCESS("\nDone: the variants are equivalent, results saved in comparison/results/."))
         else:
