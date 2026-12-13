@@ -1,0 +1,98 @@
+{
+  "machine": {
+    "python": "3.13.18",
+    "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpus": 2
+  },
+  "runs": 30,
+  "orders_per_run": 100,
+  "logic_only": [
+    {
+      "cart_size": 1,
+      "A": {
+        "median_us": 3.71,
+        "p95_us": 4.17,
+        "min_us": 2.83,
+        "runs": 30
+      },
+      "B": {
+        "median_us": 7.44,
+        "p95_us": 10.71,
+        "min_us": 6.01,
+        "runs": 30
+      },
+      "B_over_A": 2.01,
+      "p_value": 3.019859359162157e-11
+    },
+    {
+      "cart_size": 10,
+      "A": {
+        "median_us": 7.28,
+        "p95_us": 10.79,
+        "min_us": 6.42,
+        "runs": 30
+      },
+      "B": {
+        "median_us": 12.29,
+        "p95_us": 16.79,
+        "min_us": 11.72,
+        "runs": 30
+      },
+      "B_over_A": 1.69,
+      "p_value": 2.154399276691175e-10
+    },
+    {
+      "cart_size": 100,
+      "A": {
+        "median_us": 30.86,
+        "p95_us": 46.06,
+        "min_us": 28.71,
+        "runs": 30
+      },
+      "B": {
+        "median_us": 41.71,
+        "p95_us": 62.43,
+        "min_us": 39.69,
+        "runs": 30
+      },
+      "B_over_A": 1.35,
+      "p_value": 1.0665677738596446e-07
+    },
+    {
+      "cart_size": 1000,
+      "A": {
+        "median_us": 257.28,
+        "p95_us": 432.07,
+        "min_us": 205.82,
+        "runs": 30
+      },
+      "B": {
+        "median_us": 339.73,
+        "p95_us": 496.71,
+        "min_us": 267.43,
+        "runs": 30
+      },
+      "B_over_A": 1.32,
+      "p_value": 2.2780239117599316e-05
+    }
+  ],
+  "with_database": {
+    "cart_size": 3,
+    "database": "postgresql",
+    "A": {
+      "median_us": 2897.55,
+      "p95_us": 3325.38,
+      "min_us": 1321.03,
+      "runs": 30
+    },
+    "B": {
+      "median_us": 2875.15,
+      "p95_us": 3878.6,
+      "min_us": 1820.96,
+      "runs": 30
+    },
+    "B_over_A": 0.992,
+    "p_value": 0.32552658677915214
+  }
+}

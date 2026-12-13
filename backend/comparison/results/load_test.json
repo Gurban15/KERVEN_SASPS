@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:8000",
+  "requests_per_block": 400,
+  "blocks": 3,
+  "levels": [
+    {
+      "clients": 1,
+      "A": {
+        "throughput_median": 80.4,
+        "latency_median_ms": 12.01,
+        "latency_p95_ms": 17.2,
+        "errors": 0
+      },
+      "B": {
+        "throughput_median": 82.8,
+        "latency_median_ms": 11.61,
+        "latency_p95_ms": 17.42,
+        "errors": 0
+      }
+    },
+    {
+      "clients": 8,
+      "A": {
+        "throughput_median": 171.1,
+        "latency_median_ms": 47.63,
+        "latency_p95_ms": 81.55,
+        "errors": 0
+      },
+      "B": {
+        "throughput_median": 167.1,
+        "latency_median_ms": 47.81,
+        "latency_p95_ms": 73.84,
+        "errors": 0
+      }
+    },
+    {
+      "clients": 32,
+      "A": {
+        "throughput_median": 163.4,
+        "latency_median_ms": 193.72,
+        "latency_p95_ms": 323.46,
+        "errors": 0
+      },
+      "B": {
+        "throughput_median": 178.6,
+        "latency_median_ms": 173.61,
+        "latency_p95_ms": 272.71,
+        "errors": 0
+      }
+    }
+  ]
+}
