@@ -45,8 +45,9 @@ class OrderService:
         )
         dupa_reducere = subtotal - reducere
 
-        taxa_plata = factories.creeaza_plata(payment_method).taxa(dupa_reducere)
-        transport = self._transport(dupa_reducere)
+        plata = factories.creeaza_plata(payment_method)
+        taxa_plata = plata.taxa(dupa_reducere)
+        transport = 0.0 if plata.transport_gratuit() else self._transport(dupa_reducere)
 
         total = max(0.0, dupa_reducere + taxa_plata + transport)
 

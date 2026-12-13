@@ -12,6 +12,9 @@ class PaymentStrategy(ABC):
     def eticheta(self) -> str:
         raise NotImplementedError
 
+    def transport_gratuit(self) -> bool:
+        return False
+
 
 class PlataCard(PaymentStrategy):
     eticheta = "Card bancar"
@@ -39,6 +42,9 @@ class PlataKervenCard(PaymentStrategy):
     def taxa(self, suma):
         # bonus de loialitate
         return -suma * self.bonus_procent / 100.0
+
+    def transport_gratuit(self):
+        return True
 
 
 class PlataRate(PaymentStrategy):
