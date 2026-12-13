@@ -14,13 +14,21 @@ from .strategies.payment import (
 )
 
 
+def _valoare(cod: str) -> float:
+    # a malformed value counts as 0, as in variant A
+    try:
+        return float(cod.split(":")[1])
+    except (IndexError, ValueError):
+        return 0.0
+
+
 def creeaza_reducere(cod: str) -> DiscountStrategy:
     if not cod or cod == "none":
         return FaraReducere()
     if cod.startswith("procent:"):
-        return ReducereProcent(float(cod.split(":")[1]))
+        return ReducereProcent(_valoare(cod))
     if cod.startswith("fix:"):
-        return ReducereFixa(float(cod.split(":")[1]))
+        return ReducereFixa(_valoare(cod))
     if cod == "bundle":
         return ReducereBundle()
     return FaraReducere()
