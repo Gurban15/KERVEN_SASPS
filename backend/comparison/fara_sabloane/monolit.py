@@ -70,7 +70,7 @@ def proceseaza_comanda(items, discount_code, payment_method, client=None, salvea
         taxa_plata = 5.0
 
     # 4. transport
-    if dupa_reducere >= TRANSPORT_GRATUIT_PESTE:
+    if dupa_reducere >= TRANSPORT_GRATUIT_PESTE or payment_method == "kerven_card":
         transport = 0.0
     else:
         transport = TAXA_TRANSPORT
