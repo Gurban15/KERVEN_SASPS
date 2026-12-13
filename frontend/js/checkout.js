@@ -6,8 +6,8 @@
   function money(n) { return Math.round(n).toLocaleString('ro-RO'); }
   function fin(p) { return Math.round(p.price * (1 - p.disc / 100)); }
   var T = {
-    ro: { title: 'Finalizează comanda', empty: 'Coșul este gol.', shop: 'Mergi la cumpărături', sum: 'Sumarul comenzii', sub: 'Subtotal', deliv: 'Transport', free: 'Gratuit', total: 'Total', pay: 'Plasează comanda', ok: 'Comandă plasată cu succes!', okmsg: 'Mulțumim! Comanda ta a fost înregistrată.', name: 'Nume complet', phone: 'Telefon', addr: 'Adresă', method: 'Metodă de plată', card: 'Card bancar', ramburs: 'Ramburs la livrare', kcard: 'Card KERVEN', back: 'Înapoi la magazin', code: 'Cod de reducere (opțional)', orderno: 'Comanda nr.', paid: 'Total plătit', err: 'Serverul nu răspunde, comanda nu a fost salvată. Pornește backend-ul și încearcă din nou.', sending: 'Se trimite…' },
-    en: { title: 'Checkout', empty: 'Your cart is empty.', shop: 'Go shopping', sum: 'Order summary', sub: 'Subtotal', deliv: 'Delivery', free: 'Free', total: 'Total', pay: 'Place order', ok: 'Order placed successfully!', okmsg: 'Thank you! Your order has been registered.', name: 'Full name', phone: 'Phone', addr: 'Address', method: 'Payment method', card: 'Bank card', ramburs: 'Cash on delivery', kcard: 'KERVEN Card', back: 'Back to shop', code: 'Discount code (optional)', orderno: 'Order no.', paid: 'Total paid', err: 'The server is not responding, so the order was not saved. Start the backend and try again.', sending: 'Sending…' }
+    ro: { title: 'Finalizează comanda', empty: 'Coșul este gol.', shop: 'Mergi la cumpărături', sum: 'Sumarul comenzii', sub: 'Subtotal', deliv: 'Transport', free: 'Gratuit', total: 'Total', pay: 'Plasează comanda', ok: 'Comandă plasată cu succes!', okmsg: 'Mulțumim! Comanda ta a fost înregistrată.', name: 'Nume complet', phone: 'Telefon', addr: 'Adresă', method: 'Metodă de plată', card: 'Card bancar', ramburs: 'Ramburs la livrare', kcard: 'Card KERVEN', back: 'Înapoi la magazin', code: 'Cod de reducere (opțional)', orderno: 'Comanda nr.', paid: 'Total plătit', err: 'Serverul nu răspunde, comanda nu a fost salvată. Pornește backend-ul și încearcă din nou.', sending: 'Se trimite…', variant: 'Varianta de cod (studiul SASPS)', va: 'fără șabloane', vb: 'cu șabloane' },
+    en: { title: 'Checkout', empty: 'Your cart is empty.', shop: 'Go shopping', sum: 'Order summary', sub: 'Subtotal', deliv: 'Delivery', free: 'Free', total: 'Total', pay: 'Place order', ok: 'Order placed successfully!', okmsg: 'Thank you! Your order has been registered.', name: 'Full name', phone: 'Phone', addr: 'Address', method: 'Payment method', card: 'Bank card', ramburs: 'Cash on delivery', kcard: 'KERVEN Card', back: 'Back to shop', code: 'Discount code (optional)', orderno: 'Order no.', paid: 'Total paid', err: 'The server is not responding, so the order was not saved. Start the backend and try again.', sending: 'Sending…', variant: 'Code variant (SASPS study)', va: 'without patterns', vb: 'with patterns' }
   };
   function t(k) { return (T[lang()] || T.ro)[k]; }
 
@@ -36,6 +36,7 @@
       '<label>' + t('phone') + '<input name="phone" required></label>' +
       '<label>' + t('addr') + '<textarea name="addr" rows="2" required></textarea></label>' +
       '<label>' + t('code') + '<input name="code" placeholder="procent:10 · fix:50 · bundle"></label>' +
+      '<label>' + t('variant') + '<select name="variant"><option value="B">B · ' + t('vb') + '</option><option value="A">A · ' + t('va') + '</option></select></label>' +
       '<fieldset class="co-pay"><legend>' + t('method') + '</legend>' +
       '<label class="co-opt"><input type="radio" name="pay" value="card" checked> ' + t('card') + '</label>' +
       '<label class="co-opt"><input type="radio" name="pay" value="ramburs"> ' + t('ramburs') + '</label>' +
@@ -50,10 +51,12 @@
       '<div class="co-line co-tot"><span>' + t('total') + '</span><b>' + money(total) + ' Lei</b></div>' +
       '</aside></div>';
 
+    // ?variant=A in the address still works; it only preselects the menu
+    if ((new URLSearchParams(location.search).get('variant') || '').toUpperCase() === 'A') document.getElementById('coForm').elements['variant'].value = 'A';
     document.getElementById('coForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var f = e.target, btn = f.querySelector('.co-pay-btn'), err = document.getElementById('coErr');
-      var variant = (new URLSearchParams(location.search).get('variant') || 'B').toUpperCase();
+      var variant = f.elements['variant'].value;
       var body = {
         variant: variant,
         name: f.elements['name'].value, phone: f.elements['phone'].value, address: f.elements['addr'].value,

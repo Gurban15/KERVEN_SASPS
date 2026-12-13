@@ -268,8 +268,9 @@ a{color:#3A3F63;text-decoration:none}
 .co-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
 .co-form{display:flex;flex-direction:column;gap:14px}
 .co-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3a3f66}
-.co-form input,.co-form textarea{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;font-weight:400}
-.co-form input:focus,.co-form textarea:focus{outline:none;border-color:var(--navy)}
+.co-form input,.co-form textarea,.co-form select{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;font-weight:400}
+.co-form select{background:#fff}
+.co-form input:focus,.co-form textarea:focus,.co-form select:focus{outline:none;border-color:var(--navy)}
 .co-pay{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}
 .co-pay legend{font-size:13px;font-weight:700;color:var(--navy);padding:0 6px}
 .co-opt{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:500!important;padding:7px 0;cursor:pointer}
