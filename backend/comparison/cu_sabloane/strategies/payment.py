@@ -39,3 +39,17 @@ class PlataKervenCard(PaymentStrategy):
     def taxa(self, suma):
         # bonus de loialitate
         return -suma * self.bonus_procent / 100.0
+
+
+class PlataRate(PaymentStrategy):
+    DOBANZI = {3: 0.0, 6: 3.0, 12: 6.0}
+
+    def __init__(self, luni: int):
+        self.luni = luni
+
+    @property
+    def eticheta(self):
+        return "Rate %d luni" % self.luni
+
+    def taxa(self, suma):
+        return suma * self.DOBANZI[self.luni] / 100.0

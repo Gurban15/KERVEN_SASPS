@@ -12,6 +12,7 @@ from .strategies.payment import (
     PlataCard,
     PlataRamburs,
     PlataKervenCard,
+    PlataRate,
 )
 
 
@@ -41,6 +42,9 @@ _METODE = {
     "card": PlataCard,
     "ramburs": PlataRamburs,
     "kerven_card": PlataKervenCard,
+    "rate:3": lambda: PlataRate(3),
+    "rate:6": lambda: PlataRate(6),
+    "rate:12": lambda: PlataRate(12),
 }
 
 
