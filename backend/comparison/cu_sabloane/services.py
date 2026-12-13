@@ -4,6 +4,7 @@ from .observers import (
     ComandaSubject,
     NotificareEmail,
     NotificareSms,
+    NotificarePush,
     ActualizareStoc,
 )
 from .repositories import InMemoryOrderRepository
@@ -22,6 +23,7 @@ class OrderService:
         s = ComandaSubject()
         s.ataseaza(NotificareEmail())
         s.ataseaza(NotificareSms())
+        s.ataseaza(NotificarePush())
         s.ataseaza(ActualizareStoc())
         return s
 

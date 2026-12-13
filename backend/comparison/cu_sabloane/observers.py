@@ -29,6 +29,11 @@ class NotificareSms(Observer):
         return "sms: Comanda ta KERVEN a fost plătită (%.2f Lei)" % ev["total"]
 
 
+class NotificarePush(Observer):
+    def actualizeaza(self, ev):
+        return "push: Comanda KERVEN: total %.2f Lei" % ev["total"]
+
+
 class ActualizareStoc(Observer):
     def actualizeaza(self, ev):
         linii = [
