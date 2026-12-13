@@ -1,7 +1,7 @@
 """Varianta A: fără șabloane. Toată comanda e procesată într-o singură funcție."""
 
-TRANSPORT_GRATUIT_PESTE = 200.0
-TAXA_TRANSPORT = 15.0
+TRANSPORT_GRATUIT_PESTE = 250.0
+TAXA_TRANSPORT = 19.99
 
 
 def proceseaza_comanda(items, discount_code, payment_method, client=None, salveaza=False):
