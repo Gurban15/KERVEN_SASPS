@@ -5,6 +5,7 @@ from .strategies.discount import (
     ReducereProcent,
     ReducereFixa,
     ReducereBundle,
+    ReducereBlackFriday,
 )
 from .strategies.payment import (
     PaymentStrategy,
@@ -31,6 +32,8 @@ def creeaza_reducere(cod: str) -> DiscountStrategy:
         return ReducereFixa(_valoare(cod))
     if cod == "bundle":
         return ReducereBundle()
+    if cod == "blackfriday":
+        return ReducereBlackFriday()
     return FaraReducere()
 
 

@@ -12,7 +12,8 @@ PRODUSE = [("Telefon", 1169), ("Laptop", 2379), ("Televizor", 1481), ("Casti", 2
 
 # known codes, edge cases and unknown values (both variants must treat them the same)
 REDUCERI = ["none", "", None, "procent:10", "procent:0", "procent:95", "procent:-5",
-            "procent:abc", "fix:50", "fix:0", "fix:99999", "fix:", "bundle", "XMAS"]
+            "procent:abc", "fix:50", "fix:0", "fix:99999", "fix:", "bundle", "XMAS",
+            "blackfriday"]
 PLATI = ["card", "ramburs", "kerven_card", "bitcoin", ""]
 
 

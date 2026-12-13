@@ -38,3 +38,12 @@ class ReducereBundle(DiscountStrategy):
         if nr_articole >= self.prag:
             return subtotal * self.procent / 100.0
         return 0.0
+
+
+class ReducereBlackFriday(DiscountStrategy):
+    def __init__(self, procent: float = 20.0, plafon: float = 300.0):
+        self.procent = procent
+        self.plafon = plafon
+
+    def calculeaza(self, subtotal, nr_articole):
+        return min(subtotal * self.procent / 100.0, self.plafon)
