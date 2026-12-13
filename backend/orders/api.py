@@ -1,10 +1,3 @@
-"""POST /api/orders/ : the checkout page sends the cart here.
-
-Prices are read from the database, never from the browser. The order is then
-processed by Variant A (without patterns) or Variant B (with patterns), which
-also save it. Variant B is the default; "variant": "A" selects the other one.
-Payments are simulated: no money is charged.
-"""
 import json
 
 from django.http import JsonResponse

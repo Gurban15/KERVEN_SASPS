@@ -1,14 +1,3 @@
-"""Load test: many clients place orders at the same time through POST /api/orders/.
-
-The server must be running. For each number of parallel clients (1, 8, 32) and
-each variant, it sends 400 orders and measures orders per second and the
-response time (median and 95th percentile). Variants A and B alternate in
-blocks, 3 blocks each, so both see the same machine conditions.
-
-Run from backend/ (server on port 8000):
-    python -m comparison.load_test [http://127.0.0.1:8000]
-Results: comparison/results/load_test.json
-"""
 import http.client
 import json
 import os
@@ -88,7 +77,6 @@ def pct(values, p):
 def run(url="http://127.0.0.1:8000"):
     u = urlparse(url)
     host, port = u.hostname, u.port or 80
-    # warm-up
     for v in "AB":
         block(host, port, v, 4, seed=0)
     res = {"url": url, "requests_per_block": REQUESTS_PER_BLOCK, "blocks": BLOCKS, "levels": []}

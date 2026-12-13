@@ -1,21 +1,15 @@
-"""Draws the Milestone 2 charts from the result files in this folder.
-
-Run from backend/: python -m comparison.results.make_charts   (needs matplotlib)
-Charts are saved in comparison/results/charts/.
-"""
 import json
 import os
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib import font_manager  # noqa: E402
+import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "charts")
 
-# colours: Variant A orange, Variant B blue (checked for colour-blind readers)
 A, B = "#C2570C", "#2D46B9"
 INK, INK2, GRID, BG = "#171B4A", "#4A4F72", "#D8DBEA", "#F4F5FA"
 FONT = "Inter" if any("Inter" in f.name for f in font_manager.fontManager.ttflist) else "DejaVu Sans"
@@ -53,7 +47,7 @@ def bar_labels(ax, bars, fmt="{:g}", inside=False):
 
 def grouped(ax, labels, a_vals, b_vals, width=0.36):
     xs = range(len(labels))
-    gap = 0.01  # small gap between the two bars of a pair
+    gap = 0.01
     ba = ax.bar([x - width / 2 - gap for x in xs], a_vals, width, color=A, label="A · without patterns")
     bb = ax.bar([x + width / 2 + gap for x in xs], b_vals, width, color=B, label="B · with patterns")
     ax.set_xticks(list(xs))

@@ -1,4 +1,3 @@
-"""Strategy pentru reduceri."""
 from abc import ABC, abstractmethod
 
 

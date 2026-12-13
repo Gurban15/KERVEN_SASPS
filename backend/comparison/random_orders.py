@@ -1,8 +1,3 @@
-"""Stronger equivalence check: many random orders through both variants.
-
-The same seed always gives the same orders, so the check is reproducible.
-Run: python -m comparison.random_orders [count] [seed]   (default 200000 orders, seed 42)
-"""
 import random
 
 from comparison.scenarios import la_fel
@@ -10,7 +5,6 @@ from comparison.scenarios import la_fel
 PRODUSE = [("Telefon", 1169), ("Laptop", 2379), ("Televizor", 1481), ("Casti", 244),
            ("Mouse", 120), ("Cablu", 19), ("Monitor", 868), ("Tableta", 999)]
 
-# known codes, edge cases and unknown values (both variants must treat them the same)
 REDUCERI = ["none", "", None, "procent:10", "procent:0", "procent:95", "procent:-5",
             "procent:abc", "fix:50", "fix:0", "fix:99999", "fix:", "bundle", "XMAS",
             "blackfriday"]

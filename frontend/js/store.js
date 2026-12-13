@@ -1,4 +1,3 @@
-/* cart and favourites in localStorage */
 window.KervenStore = (function () {
   var CART = 'kerven_cart', FAV = 'kerven_favs', USER = 'kerven_user';
   var listeners = [];
@@ -10,7 +9,6 @@ window.KervenStore = (function () {
   return {
     onChange: function (f) { listeners.push(f); },
 
-    // cart
     cart: function () { return read(CART); },
     cartCount: function () { var c = read(CART), n = 0; for (var k in c) n += c[k]; return n; },
     cartItems: function () {
@@ -23,14 +21,12 @@ window.KervenStore = (function () {
     removeFromCart: function (id) { var c = read(CART); delete c[id]; write(CART, c); },
     clearCart: function () { write(CART, {}); },
 
-    // favourites
     favs: function () { return read(FAV); },
     favCount: function () { return Object.keys(read(FAV)).length; },
     favIds: function () { return Object.keys(read(FAV)).map(Number); },
     isFav: function (id) { return !!read(FAV)[id]; },
     toggleFav: function (id) { var f = read(FAV); if (f[id]) delete f[id]; else f[id] = true; write(FAV, f); return !!f[id]; },
 
-    // user (demo)
     user: function () { var u = read(USER); return u && u.name ? u : null; },
     login: function (name) { write(USER, { name: name }); },
     logout: function () { localStorage.removeItem(USER); emit(); }

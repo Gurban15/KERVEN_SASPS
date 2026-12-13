@@ -1,7 +1,3 @@
-"""Verifică dacă variantele A și B dau același rezultat.
-
-Rulare: python -m comparison.scenarios
-"""
 from comparison.fara_sabloane import monolit
 from comparison.cu_sabloane import services
 
@@ -37,7 +33,6 @@ SCENARII = [
 ]
 
 
-# order_id is given by the storage, it is not part of the business result
 def _fara_id(r):
     return {k: v for k, v in r.items() if k != "order_id"}
 
@@ -45,7 +40,7 @@ def _fara_id(r):
 def _ruleaza_sigur(f, *args):
     try:
         return f(*args)
-    except Exception as e:  # a crash counts as a different result
+    except Exception as e:
         return {"error": type(e).__name__ + ": " + str(e)}
 
 

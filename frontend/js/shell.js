@@ -1,4 +1,3 @@
-/* shared header for the listing pages */
 (function () {
   var ICONS = window.KERVEN_ICONS || {};
   var CATS = window.KERVEN_CATEGORIES || [];
@@ -36,7 +35,6 @@
       '</div></div>';
   }
 
-  /* drawer */
   var dw = document.createElement('div');
   dw.innerHTML =
     '<div class="drawer" id="drawer" hidden><div class="drawer-back" id="drawerOverlay"></div>' +
@@ -70,7 +68,6 @@
   document.getElementById('drawerClose').onclick = closeD;
   document.getElementById('drawerOverlay').onclick = closeD;
 
-  /* lang toggle */
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.onclick = function () {
       lang = b.getAttribute('data-lang'); localStorage.setItem('kerven_lang', lang);

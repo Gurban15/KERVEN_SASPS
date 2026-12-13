@@ -49,9 +49,11 @@ How the numbers were produced: [METHODOLOGY.md](METHODOLOGY.md). Raw data:
 | Logical lines of code | 71 / 173 | 82 / 200 |
 | Files | 1 / 6 | 1 / 6 |
 | Functions and methods | 1 / 38 | 1 / 46 |
-| Maintainability index (0–100, per file) | – | 52.4 / 58.6 |
+| Maintainability index (0–100, per file) | – | 33.8 / 53.3 |
 
 ![Complexity growth](../backend/comparison/results/charts/complexity_growth.png)
+
+The maintainability index depends heavily on comments: with the code comments it was 52.4 / 58.6, after removing all comments from the code it is 33.8 / 53.3. This is why we report it but do not rely on it. The table is measured on the experiment commits; the current code, without comments and docstrings, has 81 / 194 logical lines (radon counts a docstring as a line).
 
 A's one function grows with every rule: 22 in M1, 27 after Sprint 2 (saving to the database), and
 33 after the 5 changes. B's largest function stays at 6–7.
@@ -95,7 +97,7 @@ means **no significant difference**.
 | | Verdict | Evidence |
 |---|---|---|
 | H1 fewer existing lines edited | **Not supported** | 3 vs 4 lines. The real difference is the complexity of the code edited: 120 vs 10. |
-| H2 lower complexity, higher maintainability | **Supported** | largest function 33 vs 7; MI 52.4 vs 58.6 (MI is sensitive to comments, see M1) |
+| H2 lower complexity, higher maintainability | **Supported** | largest function 33 vs 7; MI 33.8 vs 53.3 (it changes with comments, see section 3) |
 | H3 fewer components affected | **Not supported for files** | 9 vs 5 files, but B never edited a function above complexity 6 |
 | H4 more code, slower | **Supported** | 2.4× lines of code, 2.7× lines added; 1.3–2× slower logic, not measurable with the database |
 

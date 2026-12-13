@@ -1,4 +1,3 @@
-"""Factory: alege strategia potrivită după cod."""
 from .strategies.discount import (
     DiscountStrategy,
     FaraReducere,
@@ -17,7 +16,6 @@ from .strategies.payment import (
 
 
 def _valoare(cod: str) -> float:
-    # a malformed value counts as 0, as in variant A
     try:
         return float(cod.split(":")[1])
     except (IndexError, ValueError):

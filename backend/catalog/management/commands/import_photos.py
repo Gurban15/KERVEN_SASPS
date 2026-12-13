@@ -1,8 +1,3 @@
-"""Adds photos to the products.
-
-    python manage.py import_photos                         # download photos
-    python manage.py import_photos --dir product_photos --force    # use our own photos (1.jpg, 1-2.jpg ...)
-"""
 import io
 import subprocess
 import tempfile
@@ -25,7 +20,6 @@ def find_file(folder, stem):
             return f
     return None
 
-# product name -> Unsplash photo ids
 PHOTOS = [
     ("Telefon mobil 128GB 5G", ["699H4PEEEe0", "H4OdSlgzFig"]),
     ('Laptop 15.6" 16GB RAM', ["nPhl2x4fk2s", "GCFuprAvC6A"]),
@@ -63,7 +57,6 @@ def download(photo_id):
 
 
 def to_square_jpeg(raw, keep_whole=False):
-    # square 1000x1000 JPEG; keep_whole pads with white instead of cropping
     img = Image.open(io.BytesIO(raw))
     img = ImageOps.exif_transpose(img)
     if img.mode in ("RGBA", "LA", "P"):
@@ -130,7 +123,6 @@ class Command(BaseCommand):
             done += 1
             self.stdout.write(f"  [{number:2}] {name}  ({len(raw) // 1024} KB -> {len(jpeg) // 1024} KB)")
 
-            # extra gallery photos: 1-2.jpg, 1-3.jpg ...
             if own:
                 extras = [f for k in range(2, 10) if (f := find_file(opts["dir"], f"{number}-{k}"))]
                 if extras:

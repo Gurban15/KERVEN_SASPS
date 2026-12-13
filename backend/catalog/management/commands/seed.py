@@ -22,7 +22,6 @@ class Command(BaseCommand):
             Banner.objects.all().delete()
             self.stdout.write("Cleared existing catalog data.")
 
-        # Categories: top -> group heading -> leaf item
         cat_by_icon = {}
         for ci, cat in enumerate(data["categories"]):
             top, _ = Category.objects.get_or_create(
@@ -41,7 +40,6 @@ class Command(BaseCommand):
                     )
         self.stdout.write(self.style.SUCCESS(f"Categories: {Category.objects.count()}"))
 
-        # Products
         for p in data["products"]:
             cat = cat_by_icon.get(p["ic"])
             Product.objects.get_or_create(
@@ -53,7 +51,6 @@ class Command(BaseCommand):
             )
         self.stdout.write(self.style.SUCCESS(f"Products: {Product.objects.count()}"))
 
-        # Banners
         for b in data["banners"]:
             Banner.objects.get_or_create(
                 title_ro=b["title_ro"],

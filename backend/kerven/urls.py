@@ -12,7 +12,7 @@ admin.site.site_title = "KERVEN admin"
 admin.site.index_title = _("Administration")
 
 urlpatterns = [
-    path("i18n/", include("django.conf.urls.i18n")),  # language switcher
+    path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     path("api/categories/", api.categories),
     path("api/products/", api.products),

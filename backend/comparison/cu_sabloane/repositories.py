@@ -1,4 +1,3 @@
-"""Repository: salvarea comenzilor (în memorie sau în baza de date)."""
 from abc import ABC, abstractmethod
 
 

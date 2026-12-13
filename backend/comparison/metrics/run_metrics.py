@@ -1,7 +1,3 @@
-"""Metrici cu radon pentru cele două variante.
-
-Rulare: python -m comparison.metrics.run_metrics
-"""
 import json
 import os
 
@@ -35,7 +31,6 @@ def masoara(folder):
         with open(path, encoding="utf-8") as fh:
             cod = fh.read()
         for bloc in cc_visit(cod):
-            # radon also lists each class; count only functions and methods
             if type(bloc).__name__ != "Function":
                 continue
             cc_total += bloc.complexity
@@ -60,7 +55,6 @@ def masoara(folder):
 
 
 def efort_schimbare():
-    # measured in the change experiment (comparison/experiments), not estimated
     path = os.path.join(BASE, "results", "changes.json")
     if not os.path.exists(path):
         return None

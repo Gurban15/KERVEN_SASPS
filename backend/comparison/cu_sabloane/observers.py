@@ -1,4 +1,3 @@
-"""Observer: notificări după plasarea comenzii."""
 from abc import ABC, abstractmethod
 
 

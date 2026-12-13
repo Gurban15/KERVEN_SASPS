@@ -1,20 +1,20 @@
 {
   "fara_sabloane": {
     "fisiere": 1,
-    "loc": 82,
+    "loc": 81,
     "nr_functii": 1,
     "cc_mediu": 33.0,
     "cc_max": 33,
-    "mi": 52.4,
+    "mi": 33.8,
     "importuri_interne": 1
   },
   "cu_sabloane": {
     "fisiere": 6,
-    "loc": 200,
+    "loc": 194,
     "nr_functii": 46,
     "cc_mediu": 1.5,
     "cc_max": 7,
-    "mi": 58.6,
+    "mi": 53.3,
     "importuri_interne": 11
   },
   "efort_schimbare": {

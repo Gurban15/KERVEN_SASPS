@@ -1,16 +1,3 @@
-"""Speed of the two variants, measured several times.
-
-Part 1, logic only: the order is processed in memory, for carts of 1, 10, 100
-and 1000 products. 100 orders per run, 30 runs per variant; A and B are run in
-turns (random order each run) so both see the same machine conditions.
-
-Part 2, with the database: every order is also saved (Variant A inside its
-function, Variant B through the repository). 20 orders per run, 30 runs.
-
-Results: median and 95th percentile time per order, and a Mann-Whitney p-value
-(needs scipy, optional), in comparison/results/benchmark.json.
-Run from backend/: python manage.py benchmark
-"""
 import gc
 import json
 import os
@@ -53,7 +40,6 @@ def percentile(values, p):
 
 
 def p_value(a, b):
-    """Mann-Whitney U test, two-sided: below 0.05 means the difference is not chance."""
     try:
         from scipy.stats import mannwhitneyu
     except ImportError:
@@ -71,10 +57,9 @@ def summary(samples_us):
 
 
 def time_runs(funcs, orders, runs, seed):
-    """funcs: {name: f(items, discount, payment)}; returns µs per order for each run."""
     rnd = random.Random(seed)
     samples = {name: [] for name in funcs}
-    for name, f in funcs.items():  # warm-up
+    for name, f in funcs.items():
         for o in orders[:10]:
             f(*o)
     for _ in range(runs):

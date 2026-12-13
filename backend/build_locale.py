@@ -1,8 +1,6 @@
-"""Builds the ro and tk translation files for the admin."""
 import os
 import polib
 
-# msgid (English source) -> (Romanian, Turkmen)
 T = {
     "Parent": ("Părinte", "Ýokarky kategoriýa"),
     "Name (RO)": ("Nume (RO)", "Ady (RO)"),
@@ -67,7 +65,6 @@ T = {
     "English": ("Engleză", "Iňlisçe"),
     "Turkmen": ("Turkmenă", "Türkmençe"),
     "Administration": ("Administrare", "Dolandyryş"),
-    # common admin strings missing in Turkmen
     "Welcome,": ("Bun venit,", "Hoş geldiňiz,"),
     "View site": ("Vizualizare site", "Sahypany görmek"),
     "Change password": ("Schimbă parola", "Paroly üýtgetmek"),

@@ -21,7 +21,6 @@
   }
   function t(k){ return (I18N[lang]||I18N.ro)[k]; }
 
-  // static icon buttons
   document.querySelectorAll('[data-icon]').forEach(function(el){
     el.insertAdjacentHTML('afterbegin', svg(el.getAttribute('data-icon'),20,'currentColor'));
   });
@@ -32,7 +31,6 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder=t(el.getAttribute('data-i18n-ph')); });
   }
 
-  // sidebar
   function renderRail(){
     var rail=document.getElementById('catRail'); rail.innerHTML='';
     CATS.forEach(function(c,idx){
@@ -44,7 +42,6 @@
     });
   }
 
-  // mega
   function openMega(){
     var mega=document.getElementById('mega'); var c=CATS[hover];
     var cols=c.cols.map(function(col){
@@ -57,7 +54,6 @@
   function closeMega(){ hover=null; document.getElementById('mega').hidden=true; document.querySelectorAll('.catrow').forEach(function(el){el.classList.remove('on');}); }
   document.getElementById('home').addEventListener('mouseleave',closeMega);
 
-  // slider
   function renderHero(){
     var hero=document.getElementById('hero');
     hero.innerHTML = SLIDES.map(function(s,n){
@@ -86,7 +82,6 @@
   function tick(){ slide=(slide+1)%SLIDES.length; renderHero(); }
   function restart(){ if(timer)clearInterval(timer); timer=setInterval(tick,5000); }
 
-  // ---- Product grid: "Produse alese pentru tine" ----
   var PRODUCTS = window.KERVEN_PRODUCTS || [];
   var Store = window.KervenStore;
   function stars(r){ var full=Math.round(r); return '★★★★★'.slice(0,full)+'☆☆☆☆☆'.slice(0,5-full); }
@@ -109,14 +104,12 @@
     g.querySelectorAll('.buy').forEach(function(b){ b.addEventListener('click',function(){ var i=+b.getAttribute('data-add'); if(window.KervenCart)window.KervenCart.add(i); }); });
   }
 
-  // "Vezi mai mult" dropdown
   var moreBtn=document.getElementById('moreBtn'), moreMenu=document.getElementById('moreMenu');
   if(moreBtn){
     moreBtn.addEventListener('click',function(e){ e.stopPropagation(); moreMenu.classList.toggle('open'); });
     document.addEventListener('click',function(){ moreMenu.classList.remove('open'); });
   }
 
-  // ---- Mobile drawer ----
   var drawer=document.getElementById('drawer');
   function renderDrawerRoot(){
     var body=document.getElementById('drawerBody'); body.innerHTML='';
@@ -146,7 +139,6 @@
   document.getElementById('drawerClose').addEventListener('click',closeDrawer);
   document.getElementById('drawerOverlay').addEventListener('click',closeDrawer);
 
-  // lang toggle
   document.querySelectorAll('.lang button').forEach(function(b){
     b.addEventListener('click',function(){
       lang=b.getAttribute('data-lang');
@@ -159,7 +151,6 @@
   document.getElementById('year').textContent=new Date().getFullYear();
   applyI18n(); renderRail(); renderHero(); renderGrid(); restart();
 
-  // redraw when the data from the API arrives
   window.addEventListener('kerven:data',function(){
     if(window.KERVEN_PRODUCTS) PRODUCTS=window.KERVEN_PRODUCTS;
     if(window.KERVEN_CATEGORIES) CATS=window.KERVEN_CATEGORIES;

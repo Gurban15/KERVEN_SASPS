@@ -1,4 +1,3 @@
-/* load products and categories from the API (keeps the demo data if the backend is off) */
 (function () {
   var BASE = window.KERVEN_API || 'http://127.0.0.1:8000';
 
@@ -11,7 +10,6 @@
   }
 
   function mapProducts(list) {
-    // keep the same order as products.js (pages use the position as id)
     return list.slice().sort(function (a, b) { return a.id - b.id; }).map(function (p) {
       var cat = p.category || '';
       return {

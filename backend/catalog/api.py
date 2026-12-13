@@ -8,7 +8,6 @@ def _abs(request, f):
 
 
 def categories(request):
-    # category tree for the menu
     tops = Category.objects.filter(parent__isnull=True).prefetch_related("children__children")
     data = []
     for top in tops:

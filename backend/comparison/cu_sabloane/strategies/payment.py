@@ -1,4 +1,3 @@
-"""Strategy pentru metodele de plată."""
 from abc import ABC, abstractmethod
 
 
@@ -40,7 +39,6 @@ class PlataKervenCard(PaymentStrategy):
         self.bonus_procent = bonus_procent
 
     def taxa(self, suma):
-        # bonus de loialitate
         return -suma * self.bonus_procent / 100.0
 
     def transport_gratuit(self):
@@ -58,5 +56,4 @@ class PlataRate(PaymentStrategy):
         return "Rate %d luni" % self.luni
 
     def taxa(self, suma):
-        # same order of operations as variant A, so rounding is identical
         return suma * (self.DOBANZI[self.luni] / 100.0)

@@ -1,18 +1,3 @@
-"""Measures the 5 change requests (CR1-CR5) from the Git history.
-
-For every change and variant it finds the commit "[CRn-A]" or "[CRn-B]" and
-counts, only inside that variant's folder:
-  - existing lines edited or deleted ("-" lines of git diff -U0)
-  - lines added
-  - files touched
-  - existing functions changed: functions that already existed and got an
-    edited, deleted or new line inside them, and their complexity before the
-    change (how much working code had to be opened and re-tested)
-It also measures both variants before CR1 and after each change (radon),
-and lists the fix commits made after a change.
-
-Run from backend/: python -m comparison.experiments.measure_changes
-"""
 import json
 import os
 import re
@@ -55,12 +40,10 @@ def file_at(sha, path):
 
 
 def _only_functions(code):
-    # radon lists classes and also each method on its own; keep functions and methods
     return [b for b in cc_visit(code) if type(b).__name__ == "Function"]
 
 
 def functions(code):
-    # (name, first line, last line) of every function and method
     return [(b.fullname, b.lineno, b.endline) for b in _only_functions(code)]
 
 
@@ -69,10 +52,9 @@ def _cc_by_name(code):
 
 
 def diff_of(sha, folder):
-    """Counts the changes of one commit inside one folder."""
     edited = added = 0
     files = set()
-    touched = {}       # existing function -> its complexity before the change
+    touched = {}
     new_funcs = 0
     text = git("diff", "-U0", sha + "^", sha, "--", folder)
     current = None
@@ -92,12 +74,10 @@ def diff_of(sha, folder):
         if m:
             o_start, o_count = int(m.group(1)), int(m.group(2) or 1) if m.group(2) != "0" else 0
             n_start, n_count = int(m.group(3)), int(m.group(4) or 1) if m.group(4) != "0" else 0
-            # edited or deleted lines that were inside an existing function
             for ln in range(o_start, o_start + o_count):
                 for name, a, b in old_funcs:
                     if a <= ln <= b:
                         touched[current + ":" + name] = old_cc[name]
-            # new lines written inside a function that already existed
             for ln in range(n_start, n_start + n_count):
                 for name, a, b in new_funcs_ranges:
                     if a <= ln <= b and name in old_cc:
@@ -107,7 +87,6 @@ def diff_of(sha, folder):
             edited += 1
         elif line.startswith("+"):
             added += 1
-    # a class and its method can both match; count the method only
     names = sorted(touched)
     return {
         "existing_lines_edited": edited,

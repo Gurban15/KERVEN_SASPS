@@ -89,7 +89,6 @@
     document.title='KERVEN — '+name;
   }
 
-  // drawer
   var drawer=document.getElementById('drawer');
   function drawerRoot(){var body=document.getElementById('drawerBody');body.innerHTML='';CATS.forEach(function(c,idx){var b=document.createElement('button');b.className='drawer-item';b.innerHTML=svg(c.icon,22,'#14194D')+'<span>'+(lang==='ro'?c.ro:c.en)+'</span>'+svg('chevron-right',18,'#C2C6DC').replace('class="ic"','class="ic chev"');b.addEventListener('click',function(){drawerSub(idx);});body.appendChild(b);});}
   function drawerSub(idx){var c=CATS[idx],body=document.getElementById('drawerBody');var back=document.createElement('button');back.className='drawer-back-btn';back.innerHTML=svg('chevron-right',18,'#14194D').replace('d="M9 6 L15 12 L9 18"','d="M15 6 L9 12 L15 18"')+'<span>'+t('back')+'</span>';back.addEventListener('click',drawerRoot);var html='<div class="drawer-sub-title">'+(lang==='ro'?c.ro:c.en)+'</div>'+c.cols.map(function(col){return '<div class="drawer-grp"><h4>'+col.h+'</h4>'+col.items.map(function(i){return '<a href="#">'+i+'</a>';}).join('')+'</div>';}).join('');body.innerHTML='';body.appendChild(back);body.insertAdjacentHTML('beforeend',html);}
@@ -103,6 +102,5 @@
   document.getElementById('year').textContent=new Date().getFullYear();
   applyI18n(); renderPDP();
 
-  // redraw when the data from the API arrives
   window.addEventListener('kerven:data',function(){P=current();renderPDP();});
 })();

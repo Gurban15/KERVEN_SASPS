@@ -1,4 +1,3 @@
-/* product photos from the database */
 (function () {
   window.KPHOTO = function (idx, p) {
     if (p && p.image) return p.image;

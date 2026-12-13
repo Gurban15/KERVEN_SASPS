@@ -4,7 +4,6 @@ from django.utils.translation import gettext_lazy as _
 
 
 class Category(models.Model):
-    # 3 levels: category > group > item
     parent = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.CASCADE,
         related_name="children", verbose_name=_("Parent"),
@@ -76,7 +75,6 @@ class Product(models.Model):
 
 
 class ProductImage(models.Model):
-    # extra photos for the product gallery
     product = models.ForeignKey(
         Product, on_delete=models.CASCADE, related_name="images",
         verbose_name=_("Product"),
@@ -95,7 +93,6 @@ class ProductImage(models.Model):
 
 
 class Banner(models.Model):
-    # homepage slider banner
     title_ro = models.CharField(_("Title (RO)"), max_length=120)
     title_en = models.CharField(_("Title (EN)"), max_length=120, blank=True)
     pill_ro = models.CharField(_("Pill (RO)"), max_length=60, blank=True)

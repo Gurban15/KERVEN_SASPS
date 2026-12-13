@@ -19,7 +19,6 @@ class CategoryAdmin(admin.ModelAdmin):
 
 
 class ProductImageInline(admin.TabularInline):
-    # extra photos on the product page
     model = ProductImage
     extra = 3
     fields = ("preview", "image", "alt", "order")

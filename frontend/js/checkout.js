@@ -1,4 +1,3 @@
-/* checkout page */
 (function () {
   var P = window.KERVEN_PRODUCTS || [], S = window.KervenStore, ICONS = window.KERVEN_ICONS || {};
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ro'; }
@@ -51,7 +50,6 @@
       '<div class="co-line co-tot"><span>' + t('total') + '</span><b>' + money(total) + ' Lei</b></div>' +
       '</aside></div>';
 
-    // ?variant=A in the address still works; it only preselects the menu
     if ((new URLSearchParams(location.search).get('variant') || '').toUpperCase() === 'A') document.getElementById('coForm').elements['variant'].value = 'A';
     document.getElementById('coForm').addEventListener('submit', function (e) {
       e.preventDefault();

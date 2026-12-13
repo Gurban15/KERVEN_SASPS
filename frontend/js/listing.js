@@ -1,4 +1,3 @@
-/* search, category and favourites pages */
 (function () {
   var P = window.KERVEN_PRODUCTS || [], S = window.KervenStore, ICONS = window.KERVEN_ICONS || {};
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ro'; }

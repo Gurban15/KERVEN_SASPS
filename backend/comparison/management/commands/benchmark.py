@@ -1,4 +1,3 @@
-"""python manage.py benchmark [--no-db]"""
 from django.core.management.base import BaseCommand
 
 from comparison import benchmark

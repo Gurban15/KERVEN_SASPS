@@ -1,4 +1,3 @@
-/* cart drawer, badges, account menu, search */
 (function () {
   var S = window.KervenStore;
   if (!S) return;
@@ -21,7 +20,6 @@
   };
   function t(k) { return (T[lang()] || T.ro)[k]; }
 
-  // drawer
   var wrap = document.createElement('div');
   wrap.innerHTML =
     '<div class="cart-ov" id="cartOv" hidden></div>' +
@@ -67,7 +65,6 @@
     body.querySelectorAll('.cart-rm').forEach(function (b) { b.onclick = function () { S.removeFromCart(b.dataset.id); }; });
   }
 
-  // header badges and buttons
   function badge(btn, n) {
     if (!btn) return;
     var b = btn.querySelector('.hb');
@@ -88,7 +85,6 @@
   var favBtn = document.getElementById('favBtn');
   if (favBtn) favBtn.addEventListener('click', function (e) { e.preventDefault(); location.href = 'favorite.html'; });
 
-  /* account dropdown */
   var accBtn = document.getElementById('accBtn');
   if (accBtn) {
     var menu = document.createElement('div');
@@ -110,11 +106,9 @@
     menu.addEventListener('click', function (e) { e.stopPropagation(); });
   }
 
-  /* search -> search.html */
   var sf = document.querySelector('form.search');
   if (sf) sf.addEventListener('submit', function (e) { e.preventDefault(); var q = (document.getElementById('q') || {}).value || ''; location.href = 'search.html?q=' + encodeURIComponent(q.trim()); });
 
-  /* expose */
   window.KervenCart = { open: open, add: function (id) { S.addToCart(id); open(); } };
   window.addEventListener('kerven:data', sync);
   sync();

@@ -38,7 +38,6 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# let the front end call the API in development
 CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = "kerven.urls"
@@ -86,14 +85,12 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# English is the fallback language
 LANGUAGE_CODE = "en"
 TIME_ZONE = "Europe/Bucharest"
 USE_I18N = True
 USE_TZ = True
 
-# admin languages
-from django.utils.translation import gettext_lazy as _  # noqa: E402
+from django.utils.translation import gettext_lazy as _
 LANGUAGES = [
     ("ro", _("Romanian")),
     ("en", _("English")),
@@ -109,4 +106,3 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# admin branding

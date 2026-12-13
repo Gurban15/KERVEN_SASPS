@@ -1,4 +1,3 @@
-"""Service Layer: procesează comanda folosind șabloanele."""
 from . import factories
 from .observers import (
     ComandaSubject,
@@ -52,7 +51,6 @@ class OrderService:
         total = max(0.0, dupa_reducere + taxa_plata + transport)
 
         notificari = self.subject.notifica({"total": total, "items": items})
-        # stocul poate avea mai multe linii
         notificari = [l for grup in notificari for l in grup.split("\n")]
 
         rezultat = {
@@ -72,7 +70,6 @@ class OrderService:
 
 
 def proceseaza_comanda(items, discount_code, payment_method, client=None, repository=None):
-    # aceeași semnătură ca în varianta A
     return OrderService(repository=repository).proceseaza(
         items, discount_code, payment_method, client
     )

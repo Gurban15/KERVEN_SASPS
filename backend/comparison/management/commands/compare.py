@@ -1,4 +1,3 @@
-"""python manage.py compare"""
 from django.core.management.base import BaseCommand
 
 from comparison import random_orders, scenarios
