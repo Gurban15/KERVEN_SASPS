@@ -21,6 +21,14 @@ class Order(models.Model):
     phone = models.CharField(_("Phone"), max_length=40, blank=True)
     address = models.TextField(_("Address"), blank=True)
     status = models.CharField(_("Status"), max_length=20, choices=STATUS, default="new")
+    payment_method = models.CharField(_("Payment method"), max_length=40, blank=True)
+    discount_code = models.CharField(_("Discount code"), max_length=60, blank=True)
+    subtotal = models.DecimalField(_("Subtotal"), max_digits=12, decimal_places=2, default=0)
+    discount = models.DecimalField(_("Discount"), max_digits=12, decimal_places=2, default=0)
+    payment_fee = models.DecimalField(_("Payment fee"), max_digits=12, decimal_places=2, default=0)
+    shipping = models.DecimalField(_("Shipping"), max_digits=12, decimal_places=2, default=0)
+    grand_total = models.DecimalField(_("Total to pay"), max_digits=12, decimal_places=2, default=0)
+    variant = models.CharField(_("Code variant"), max_length=1, blank=True)
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -4,7 +4,7 @@ TRANSPORT_GRATUIT_PESTE = 200.0
 TAXA_TRANSPORT = 15.0
 
 
-def proceseaza_comanda(items, discount_code, payment_method):
+def proceseaza_comanda(items, discount_code, payment_method, client=None, salveaza=False):
     # 1. subtotal
     subtotal = 0.0
     for it in items:
@@ -85,7 +85,7 @@ def proceseaza_comanda(items, discount_code, payment_method):
             "stoc: -%d x %s" % (int(it["qty"]), it.get("name", "produs"))
         )
 
-    return {
+    rezultat = {
         "subtotal": round(subtotal, 2),
         "reducere": round(reducere, 2),
         "taxa_plata": round(taxa_plata, 2),
@@ -94,3 +94,34 @@ def proceseaza_comanda(items, discount_code, payment_method):
         "status": status,
         "notificari": notificari,
     }
+
+    # 6. salvare direct în baza de date
+    if salveaza:
+        from orders.models import Order, OrderItem
+
+        client = client or {}
+        o = Order.objects.create(
+            full_name=client.get("name", ""),
+            phone=client.get("phone", ""),
+            address=client.get("address", ""),
+            status=status,
+            payment_method=payment_method or "",
+            discount_code=discount_code or "",
+            subtotal=rezultat["subtotal"],
+            discount=rezultat["reducere"],
+            payment_fee=rezultat["taxa_plata"],
+            shipping=rezultat["transport"],
+            grand_total=rezultat["total"],
+            variant="A",
+        )
+        for it in items:
+            OrderItem.objects.create(
+                order=o,
+                product_id=it.get("product_id"),
+                name=it.get("name", ""),
+                price=it["price"],
+                qty=it["qty"],
+            )
+        rezultat["order_id"] = o.pk
+
+    return rezultat

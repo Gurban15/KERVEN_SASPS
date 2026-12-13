@@ -35,7 +35,7 @@ class OrderService:
     def _transport(suma):
         return 0.0 if suma >= TRANSPORT_GRATUIT_PESTE else TAXA_TRANSPORT
 
-    def proceseaza(self, items, discount_code, payment_method):
+    def proceseaza(self, items, discount_code, payment_method, client=None):
         subtotal, nr_articole = self._subtotal(items)
 
         reducere = factories.creeaza_reducere(discount_code).calculeaza(
@@ -61,10 +61,15 @@ class OrderService:
             "status": "paid",
             "notificari": notificari,
         }
-        self.repository.salveaza(dict(rezultat, items=items))
+        rezultat["order_id"] = self.repository.salveaza(dict(
+            rezultat, items=items, client=client,
+            payment_method=payment_method, discount_code=discount_code,
+        ))
         return rezultat
 
 
-def proceseaza_comanda(items, discount_code, payment_method):
+def proceseaza_comanda(items, discount_code, payment_method, client=None, repository=None):
     # aceeași semnătură ca în varianta A
-    return OrderService().proceseaza(items, discount_code, payment_method)
+    return OrderService(repository=repository).proceseaza(
+        items, discount_code, payment_method, client
+    )

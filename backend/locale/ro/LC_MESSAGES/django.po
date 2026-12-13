@@ -139,6 +139,30 @@ msgstr "Preț"
 msgid "Quantity"
 msgstr "Cantitate"
 
+msgid "Payment method"
+msgstr "Metodă de plată"
+
+msgid "Discount code"
+msgstr "Cod de reducere"
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+msgid "Discount"
+msgstr "Reducere"
+
+msgid "Payment fee"
+msgstr "Taxă de plată"
+
+msgid "Shipping"
+msgstr "Transport"
+
+msgid "Total to pay"
+msgstr "Total de plată"
+
+msgid "Code variant"
+msgstr "Varianta de cod"
+
 msgid "Order item"
 msgstr "Produs comandă"
 

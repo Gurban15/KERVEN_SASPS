@@ -139,6 +139,30 @@ msgstr "Baha"
 msgid "Quantity"
 msgstr "Mukdar"
 
+msgid "Payment method"
+msgstr "Töleg usuly"
+
+msgid "Discount code"
+msgstr "Arzanladyş kody"
+
+msgid "Subtotal"
+msgstr "Aralyk jemi"
+
+msgid "Discount"
+msgstr "Arzanladyş"
+
+msgid "Payment fee"
+msgstr "Töleg hyzmat haky"
+
+msgid "Shipping"
+msgstr "Eltip bermek"
+
+msgid "Total to pay"
+msgstr "Tölenmeli jemi"
+
+msgid "Code variant"
+msgstr "Kod görnüşi"
+
 msgid "Order item"
 msgstr "Sargyt elementi"
 

@@ -31,13 +31,25 @@ class DjangoOrderRepository(OrderRepository):
     def salveaza(self, comanda):
         from orders.models import Order, OrderItem
 
+        client = comanda.get("client") or {}
         o = Order.objects.create(
-            full_name=comanda.get("client", ""),
+            full_name=client.get("name", ""),
+            phone=client.get("phone", ""),
+            address=client.get("address", ""),
             status=comanda.get("status", "new"),
+            payment_method=comanda.get("payment_method") or "",
+            discount_code=comanda.get("discount_code") or "",
+            subtotal=comanda["subtotal"],
+            discount=comanda["reducere"],
+            payment_fee=comanda["taxa_plata"],
+            shipping=comanda["transport"],
+            grand_total=comanda["total"],
+            variant="B",
         )
         for it in comanda.get("items", []):
             OrderItem.objects.create(
-                order=o, name=it.get("name", ""),
+                order=o, product_id=it.get("product_id"),
+                name=it.get("name", ""),
                 price=it["price"], qty=it["qty"],
             )
         return o.pk

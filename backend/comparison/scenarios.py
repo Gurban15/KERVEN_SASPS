@@ -37,12 +37,28 @@ SCENARII = [
 ]
 
 
+# order_id is given by the storage, it is not part of the business result
+def _fara_id(r):
+    return {k: v for k, v in r.items() if k != "order_id"}
+
+
+def _ruleaza_sigur(f, *args):
+    try:
+        return f(*args)
+    except Exception as e:  # a crash counts as a different result
+        return {"error": type(e).__name__ + ": " + str(e)}
+
+
+def la_fel(items, discount, payment):
+    a = _ruleaza_sigur(monolit.proceseaza_comanda, items, discount, payment)
+    b = _ruleaza_sigur(services.proceseaza_comanda, items, discount, payment)
+    return _fara_id(a) == _fara_id(b), a, b
+
+
 def ruleaza():
     toate_ok = True
     for sc in SCENARII:
-        a = monolit.proceseaza_comanda(sc["items"], sc["discount"], sc["payment"])
-        b = services.proceseaza_comanda(sc["items"], sc["discount"], sc["payment"])
-        ok = a == b
+        ok, a, b = la_fel(sc["items"], sc["discount"], sc["payment"])
         toate_ok = toate_ok and ok
         print(("[OK] " if ok else "[DIFERIT] ") + sc["nume"] + " -> total %.2f Lei" % a["total"])
         if not ok:

@@ -3,6 +3,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from catalog import api
+from orders import api as orders_api
 
 from django.utils.translation import gettext_lazy as _
 
@@ -16,6 +17,7 @@ urlpatterns = [
     path("api/categories/", api.categories),
     path("api/products/", api.products),
     path("api/banners/", api.banners),
+    path("api/orders/", orders_api.create_order),
 ]
 
 if settings.DEBUG:

@@ -301,3 +301,5 @@ a{color:#3A3F63;text-decoration:none}
 .pdp-main .pimg{padding:24px}
 .pdp-thumb,.cart-th,.co-th{overflow:hidden}
 .pdp-thumb img,.cart-th img,.co-th img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+
+.co-err{color:#C0392B;font-size:14px;margin:4px 0 8px}
