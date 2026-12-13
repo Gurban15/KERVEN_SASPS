@@ -90,6 +90,10 @@ def proceseaza_comanda(items, discount_code, payment_method, client=None, salvea
     notificari.append(
         "sms: Comanda ta KERVEN a fost plătită (%.2f Lei)" % total
     )
+    # push în aplicația mobilă
+    notificari.append(
+        "push: Comanda KERVEN: total %.2f Lei" % total
+    )
     # actualizare stoc
     for it in items:
         notificari.append(
