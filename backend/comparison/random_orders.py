@@ -1,7 +1,7 @@
 """Stronger equivalence check: many random orders through both variants.
 
 The same seed always gives the same orders, so the check is reproducible.
-Run: python -m comparison.random_orders [count] [seed]
+Run: python -m comparison.random_orders [count] [seed]   (default 200000 orders, seed 42)
 """
 import random
 
@@ -26,7 +26,7 @@ def comanda_aleatoare(rnd):
     return items, rnd.choice(REDUCERI), rnd.choice(PLATI)
 
 
-def ruleaza(numar=2000, seed=42, afiseaza=True):
+def ruleaza(numar=200000, seed=42, afiseaza=True):
     rnd = random.Random(seed)
     diferite = []
     for i in range(numar):
@@ -44,6 +44,6 @@ def ruleaza(numar=2000, seed=42, afiseaza=True):
 
 if __name__ == "__main__":
     import sys
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 200000
     sd = int(sys.argv[2]) if len(sys.argv) > 2 else 42
     raise SystemExit(0 if ruleaza(n, sd)["different"] == 0 else 1)

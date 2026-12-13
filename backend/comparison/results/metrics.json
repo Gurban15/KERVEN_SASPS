@@ -1,0 +1,151 @@
+{
+  "fara_sabloane": {
+    "fisiere": 1,
+    "loc": 82,
+    "nr_functii": 1,
+    "cc_mediu": 33.0,
+    "cc_max": 33,
+    "mi": 52.4,
+    "importuri_interne": 1
+  },
+  "cu_sabloane": {
+    "fisiere": 6,
+    "loc": 200,
+    "nr_functii": 46,
+    "cc_mediu": 1.5,
+    "cc_max": 7,
+    "mi": 58.6,
+    "importuri_interne": 11
+  },
+  "efort_schimbare": {
+    "CR1": {
+      "title": "New discount (Black Friday)",
+      "A": {
+        "existing_lines_edited": 0,
+        "lines_added": 5,
+        "files_touched": 1,
+        "existing_functions_changed": 1,
+        "complexity_of_changed_functions": 27,
+        "functions_changed": [
+          "backend/comparison/fara_sabloane/monolit.py:proceseaza_comanda"
+        ],
+        "new_functions": 0,
+        "commit": "2dca967"
+      },
+      "B": {
+        "existing_lines_edited": 0,
+        "lines_added": 12,
+        "files_touched": 2,
+        "existing_functions_changed": 1,
+        "complexity_of_changed_functions": 6,
+        "functions_changed": [
+          "backend/comparison/cu_sabloane/factories.py:creeaza_reducere"
+        ],
+        "new_functions": 2,
+        "commit": "bf4a7b9"
+      }
+    },
+    "CR2": {
+      "title": "New payment (instalments)",
+      "A": {
+        "existing_lines_edited": 0,
+        "lines_added": 6,
+        "files_touched": 1,
+        "existing_functions_changed": 1,
+        "complexity_of_changed_functions": 29,
+        "functions_changed": [
+          "backend/comparison/fara_sabloane/monolit.py:proceseaza_comanda"
+        ],
+        "new_functions": 0,
+        "commit": "444d627"
+      },
+      "B": {
+        "existing_lines_edited": 0,
+        "lines_added": 18,
+        "files_touched": 2,
+        "existing_functions_changed": 0,
+        "complexity_of_changed_functions": 0,
+        "functions_changed": [],
+        "new_functions": 3,
+        "commit": "c8baa26"
+      }
+    },
+    "CR3": {
+      "title": "New notification (push)",
+      "A": {
+        "existing_lines_edited": 0,
+        "lines_added": 4,
+        "files_touched": 1,
+        "existing_functions_changed": 1,
+        "complexity_of_changed_functions": 32,
+        "functions_changed": [
+          "backend/comparison/fara_sabloane/monolit.py:proceseaza_comanda"
+        ],
+        "new_functions": 0,
+        "commit": "9abe712"
+      },
+      "B": {
+        "existing_lines_edited": 0,
+        "lines_added": 7,
+        "files_touched": 2,
+        "existing_functions_changed": 1,
+        "complexity_of_changed_functions": 1,
+        "functions_changed": [
+          "backend/comparison/cu_sabloane/services.py:OrderService._subject_implicit"
+        ],
+        "new_functions": 1,
+        "commit": "ce5ae1d"
+      }
+    },
+    "CR4": {
+      "title": "Rule change (shipping limits)",
+      "A": {
+        "existing_lines_edited": 2,
+        "lines_added": 2,
+        "files_touched": 1,
+        "existing_functions_changed": 0,
+        "complexity_of_changed_functions": 0,
+        "functions_changed": [],
+        "new_functions": 0,
+        "commit": "af1d6e0"
+      },
+      "B": {
+        "existing_lines_edited": 2,
+        "lines_added": 2,
+        "files_touched": 1,
+        "existing_functions_changed": 0,
+        "complexity_of_changed_functions": 0,
+        "functions_changed": [],
+        "new_functions": 0,
+        "commit": "5dba678"
+      }
+    },
+    "CR5": {
+      "title": "Cross-cutting rule (KERVEN card free shipping)",
+      "A": {
+        "existing_lines_edited": 1,
+        "lines_added": 1,
+        "files_touched": 1,
+        "existing_functions_changed": 1,
+        "complexity_of_changed_functions": 32,
+        "functions_changed": [
+          "backend/comparison/fara_sabloane/monolit.py:proceseaza_comanda"
+        ],
+        "new_functions": 0,
+        "commit": "5fd98cd"
+      },
+      "B": {
+        "existing_lines_edited": 2,
+        "lines_added": 9,
+        "files_touched": 2,
+        "existing_functions_changed": 1,
+        "complexity_of_changed_functions": 3,
+        "functions_changed": [
+          "backend/comparison/cu_sabloane/services.py:OrderService.proceseaza"
+        ],
+        "new_functions": 2,
+        "commit": "bdc0807"
+      }
+    }
+  }
+}
