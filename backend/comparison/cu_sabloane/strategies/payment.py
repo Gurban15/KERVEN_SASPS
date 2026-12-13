@@ -58,4 +58,5 @@ class PlataRate(PaymentStrategy):
         return "Rate %d luni" % self.luni
 
     def taxa(self, suma):
-        return suma * self.DOBANZI[self.luni] / 100.0
+        # same order of operations as variant A, so rounding is identical
+        return suma * (self.DOBANZI[self.luni] / 100.0)
