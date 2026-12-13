@@ -9,8 +9,8 @@ from .observers import (
 )
 from .repositories import InMemoryOrderRepository
 
-TRANSPORT_GRATUIT_PESTE = 200.0
-TAXA_TRANSPORT = 15.0
+TRANSPORT_GRATUIT_PESTE = 250.0
+TAXA_TRANSPORT = 19.99
 
 
 class OrderService:
